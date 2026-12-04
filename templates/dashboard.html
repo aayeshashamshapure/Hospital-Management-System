@@ -1,0 +1,25 @@
+{% extends "base.html" %}{% block title %}Dashboard | CarePoint HMS{% endblock %}
+{% block content %}
+<div class="d-flex flex-wrap justify-content-between align-items-end mb-4 gap-2"><div><div class="muted small">OVERVIEW</div><h2 class="page-title mb-1">Hospital Dashboard</h2><div class="muted">A quick view of hospital operations and finances.</div></div><a class="btn btn-primary" href="/finance">＋ Add transaction</a></div>
+<div class="row g-3 mb-4">
+{% for label,value,icon in [('Total Patients',patients,'♙'),('Doctors',doctors,'⚕'),('Appointments',appointments,'▣')] %}
+<div class="col-12 col-sm-6 col-lg-3"><div class="stat-card"><div class="d-flex justify-content-between"><div class="stat-label">{{ label }}</div><div class="stat-icon">{{ icon }}</div></div><div class="stat-value">{{ value }}</div></div></div>{% endfor %}
+<div class="col-12 col-sm-6 col-lg-3"><div class="stat-card"><div class="stat-label">Net Balance</div><div class="stat-value text-primary">₹{{ '%.2f'|format(balance) }}</div><small class="muted">Income minus expenses</small></div></div>
+</div>
+<div class="row g-3 mb-4">
+<div class="col-md-4"><div class="stat-card"><div class="stat-label">Total Income</div><div class="stat-value text-success">₹{{ '%.2f'|format(income) }}</div></div></div>
+<div class="col-md-4"><div class="stat-card"><div class="stat-label">Total Expenses</div><div class="stat-value text-danger">₹{{ '%.2f'|format(expenses) }}</div></div></div>
+<div class="col-md-4"><div class="stat-card"><div class="stat-label">Financial Records</div><div class="stat-value">{{ recent|length }}<span class="fs-6 fw-normal muted"> recent shown</span></div></div></div>
+</div>
+<div class="row g-3 mb-4"><div class="col-lg-6"><div class="panel h-100"><h5 class="fw-bold">Expense by Category</h5><div class="chart-wrap"><canvas id="expenseChart"></canvas></div></div></div>
+<div class="col-lg-6"><div class="panel h-100"><h5 class="fw-bold">Income by Category</h5><div class="chart-wrap"><canvas id="incomeChart"></canvas></div></div></div></div>
+<div class="panel"><div class="d-flex justify-content-between align-items-center mb-3"><h5 class="fw-bold mb-0">Recent Transactions</h5><a href="/finance" class="text-decoration-none">View all →</a></div>
+<div class="table-responsive"><table class="table mb-0"><thead><tr><th>Date</th><th>Type</th><th>Category</th><th>Description</th><th class="text-end">Amount</th></tr></thead><tbody>
+{% for t in recent %}<tr><td>{{ t.transaction_date.strftime('%d %b %Y') }}</td><td><span class="badge {{ 'text-bg-success' if t.kind=='Income' else 'text-bg-danger' }}">{{ t.kind }}</span></td><td>{{ t.category }}</td><td>{{ t.description or '—' }}</td><td class="text-end fw-semibold">₹{{ '%.2f'|format(t.amount) }}</td></tr>{% else %}<tr><td colspan="5" class="text-center muted py-4">No transactions yet. Add income or expenses to see your summary.</td></tr>{% endfor %}
+</tbody></table></div></div>
+{% endblock %}
+{% block scripts %}<script>
+const eL={{ expense_labels|tojson }}, eV={{ expense_values|tojson }}, iL={{ income_labels|tojson }}, iV={{ income_values|tojson }};
+function makeChart(id,labels,values,type){new Chart(document.getElementById(id),{type,data:{labels,datasets:[{label:'Amount (₹)',data:values,backgroundColor:['#2563eb','#16a34a','#f59e0b','#8b5cf6','#ec4899','#06b6d4','#64748b'],borderWidth:1}]},options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{position:'bottom'}}}})}
+makeChart('expenseChart',eL,eV,'doughnut');makeChart('incomeChart',iL,iV,'doughnut');
+</script>{% endblock %}

@@ -1,0 +1,14 @@
+:root{--navy:#14213d;--blue:#2563eb;--pale:#f4f7fb}
+body{background:var(--pale);font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:#1f2937}
+.navbar{background:var(--navy)!important}.navbar-brand{font-weight:750;letter-spacing:.2px}
+.nav-link{color:#dbeafe!important}.nav-link:hover{color:white!important}
+.page-wrap{max-width:1250px;margin:28px auto;padding:0 16px}
+.page-title{font-weight:750;color:#172554}.muted{color:#64748b}
+.stat-card,.panel{background:white;border:1px solid #e8edf5;border-radius:16px;box-shadow:0 5px 20px rgba(15,23,42,.04)}
+.stat-card{padding:20px;height:100%}.stat-label{font-size:.88rem;color:#64748b}.stat-value{font-size:1.75rem;font-weight:750;margin-top:7px}
+.stat-icon{width:42px;height:42px;border-radius:12px;display:grid;place-items:center;background:#eff6ff;color:#2563eb;font-size:1.2rem}
+.panel{padding:22px}.btn-primary{background:var(--blue);border-color:var(--blue)}.table{vertical-align:middle}
+.table thead th{color:#64748b;font-size:.82rem;text-transform:uppercase;letter-spacing:.04em;background:#f8fafc}
+.form-control,.form-select{border-color:#dbe3ef;padding:.65rem .8rem}.form-control:focus,.form-select:focus{box-shadow:0 0 0 .2rem rgba(37,99,235,.12);border-color:#93c5fd}
+.badge-soft{background:#eff6ff;color:#1d4ed8}.chart-wrap{height:280px;position:relative}
+@media(max-width:576px){.page-wrap{margin:18px auto}.panel{padding:16px}.stat-value{font-size:1.5rem}}

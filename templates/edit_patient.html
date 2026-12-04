@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block content %}<div class="panel mx-auto" style="max-width:650px"><h3 class="page-title mb-3">Edit Patient</h3><form method="post">
+<label class="form-label">Full name</label><input class="form-control mb-3" name="name" value="{{ p.name }}" required>
+<div class="row"><div class="col"><label class="form-label">Age</label><input class="form-control mb-3" type="number" min="1" max="124" name="age" value="{{ p.age }}" required></div><div class="col"><label class="form-label">Gender</label><select class="form-select mb-3" name="gender"><option>{{ p.gender }}</option><option>Female</option><option>Male</option><option>Other</option></select></div></div>
+<label class="form-label">Phone</label><input class="form-control mb-3" name="phone" value="{{ p.phone }}" required>
+<label class="form-label">Email</label><input class="form-control mb-3" type="email" name="email" value="{{ p.email or '' }}">
+<label class="form-label">Address</label><textarea class="form-control mb-3" name="address">{{ p.address or '' }}</textarea>
+<button class="btn btn-primary">Update</button> <a href="/patients" class="btn btn-light">Cancel</a></form></div>{% endblock %}

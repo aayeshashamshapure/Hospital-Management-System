@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block title %}Doctors | CarePoint{% endblock %}{% block content %}
+<div class="mb-4"><div class="muted small">MANAGEMENT</div><h2 class="page-title">Doctors</h2><p class="muted">Manage doctor profiles and specializations.</p></div>
+<div class="row g-3"><div class="col-lg-4"><div class="panel"><h5 class="fw-bold mb-3">Add Doctor</h5><form method="post">
+<label class="form-label">Doctor name *</label><input class="form-control mb-3" name="name" required>
+<label class="form-label">Specialization *</label><input class="form-control mb-3" name="specialization" placeholder="e.g. Cardiology" required>
+<label class="form-label">Phone *</label><input class="form-control mb-3" name="phone" required>
+<label class="form-label">Email</label><input class="form-control mb-3" type="email" name="email">
+<button class="btn btn-primary w-100">Save Doctor</button></form></div></div>
+<div class="col-lg-8"><div class="panel"><div class="d-flex justify-content-between flex-wrap gap-2 mb-3"><h5 class="fw-bold">Doctor Directory</h5><form class="d-flex gap-2"><input class="form-control" name="q" value="{{ q }}" placeholder="Search doctors"><button class="btn btn-outline-primary">Search</button></form></div>
+<div class="table-responsive"><table class="table"><thead><tr><th>Name</th><th>Specialization</th><th>Phone</th><th>Action</th></tr></thead><tbody>
+{% for d in items %}<tr><td><b>{{ d.name }}</b><div class="small muted">{{ d.email or '' }}</div></td><td>{{ d.specialization }}</td><td>{{ d.phone }}</td><td><form method="post" action="/doctors/{{ d.id }}/delete" onsubmit="return confirm('Delete this doctor?')"><button class="btn btn-sm btn-outline-danger">Delete</button></form></td></tr>{% else %}<tr><td colspan="4" class="text-center muted py-4">No doctors found.</td></tr>{% endfor %}
+</tbody></table></div></div></div></div>{% endblock %}

@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block title %}Patients | CarePoint{% endblock %}{% block content %}
+<div class="mb-4"><div class="muted small">MANAGEMENT</div><h2 class="page-title">Patients</h2><p class="muted mb-0">Register and manage patient information.</p></div>
+<div class="row g-3"><div class="col-lg-4"><div class="panel"><h5 class="fw-bold mb-3">Add Patient</h5><form method="post">
+<label class="form-label">Full name *</label><input class="form-control mb-3" name="name" required maxlength="100">
+<div class="row"><div class="col-5"><label class="form-label">Age *</label><input class="form-control mb-3" type="number" name="age" min="1" max="124" required></div><div class="col-7"><label class="form-label">Gender *</label><select class="form-select mb-3" name="gender" required><option value="">Select</option><option>Female</option><option>Male</option><option>Other</option></select></div></div>
+<label class="form-label">Phone *</label><input class="form-control mb-3" name="phone" required maxlength="20">
+<label class="form-label">Email</label><input class="form-control mb-3" type="email" name="email">
+<label class="form-label">Address</label><textarea class="form-control mb-3" name="address" rows="2"></textarea>
+<button class="btn btn-primary w-100">Save Patient</button></form></div></div>
+<div class="col-lg-8"><div class="panel"><div class="d-flex justify-content-between flex-wrap gap-2 mb-3"><h5 class="fw-bold mb-0">Patient Directory</h5><form class="d-flex gap-2"><input class="form-control" name="q" value="{{ q }}" placeholder="Search name / phone"><button class="btn btn-outline-primary">Search</button></form></div>
+<div class="table-responsive"><table class="table"><thead><tr><th>Name</th><th>Age / Gender</th><th>Phone</th><th>Actions</th></tr></thead><tbody>
+{% for p in items %}<tr><td><b>{{ p.name }}</b><div class="small muted">{{ p.email or '' }}</div></td><td>{{ p.age }} / {{ p.gender }}</td><td>{{ p.phone }}</td><td class="text-nowrap"><a class="btn btn-sm btn-outline-primary" href="/patients/{{ p.id }}/edit">Edit</a> <form class="d-inline" method="post" action="/patients/{{ p.id }}/delete" onsubmit="return confirm('Delete this patient?')"><button class="btn btn-sm btn-outline-danger">Delete</button></form></td></tr>{% else %}<tr><td colspan="4" class="text-center muted py-4">No patients found.</td></tr>{% endfor %}
+</tbody></table></div></div></div></div>{% endblock %}
